@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portfolio — Kishore Kumar S</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+
+<style>
+:root{
+  --bg:#070b12; --bg2:#0d1220; --accent:#00f0ff; --accent2:#7c3aed;
+  --text:#e2e8f0; --muted:#94a3b8; --card:rgba(255,255,255,.04);
+  --border:rgba(0,240,255,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Syne',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* Soft background */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(circle at 20% 10%, rgba(0,240,255,.05), transparent 60%),
+   radial-gradient(circle at 80% 80%, rgba(124,58,237,.06), transparent 60%);
+  animation:bgPulse 18s ease-in-out infinite alternate;
+}
+@keyframes bgPulse{from{opacity:1}to{opacity:.6}}
+
+section,nav,footer{position:relative;z-index:1}
+
+/* NAVBAR */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px 6%;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(7,11,18,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border)
+}
+.logo{font-weight:800;color:var(--accent)}
+.logo span{color:var(--text)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  text-decoration:none;color:var(--muted);
+  font:12px 'Space Mono',monospace;
+  letter-spacing:.1em;text-transform:uppercase;
+  transition:.3s
+}
+.nav-links a:hover{color:var(--accent)}
+
+/* HERO — FIXED */
+#home{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:140px 6% 80px;
+  text-align:left;
+}
+.hero-content{max-width:760px}
+.hero-tag{
+  display:inline-block;margin-bottom:2rem;padding:6px 16px;
+  border:1px solid var(--border);
+  background:rgba(0,240,255,.05);
+  font:12px 'Space Mono',monospace;color:var(--accent)
+}
+.hero-name{
+  font-size:clamp(3rem,8vw,6rem);
+  font-weight:800;
+  line-height:.95
+}
+.gradient-text{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-size:120% 120%;
+  animation:gradientShift 12s ease-in-out infinite alternate;
+}
+@keyframes gradientShift{
+  from{background-position:0%}
+  to{background-position:100%}
+}
+.hero-sub{
+  margin-top:1.5rem;
+  color:var(--muted);
+  line-height:1.7;
+  max-width:560px
+}
+.hero-btns{
+  display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap
+}
+
+/* Buttons */
+.btn{
+  padding:12px 26px;border-radius:4px;text-decoration:none;
+  font:12px 'Space Mono',monospace;
+  letter-spacing:.1em;text-transform:uppercase;
+  transition:.25s
+}
+.btn-primary{background:var(--accent);color:#000}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-outline{border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+  transform:translateY(-1px)
+}
+
+/* Sections */
+section{
+  padding:90px 6%;
+  scroll-margin-top:120px;
+}
+.section-label{
+  font:11px 'Space Mono',monospace;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:1rem
+}
+.section-title{
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:800;margin-bottom:1rem
+}
+.section-divider{
+  width:60px;height:2px;margin-bottom:3rem;
+  background:linear-gradient(90deg,var(--accent),var(--accent2))
+}
+
+/* About */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center
+}
+.about-text p{
+  color:var(--muted);
+  line-height:1.8;margin-bottom:1rem
+}
+.about-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5rem
+}
+.stat-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:1.5rem;border-radius:6px
+}
+.stat-num{
+  font-size:2.2rem;font-weight:800;color:var(--accent)
+}
+.stat-label{
+  color:var(--muted);font:12px 'Space Mono',monospace
+}
+
+/* Skills */
+#skills{background:var(--bg2)}
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem
+}
+.skill-category{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:2rem;border-radius:8px;
+  transition:.25s
+}
+.skill-category:hover{
+  transform:translateY(-3px);
+  border-color:rgba(0,240,255,.3)
+}
+.skill-cat-title{
+  color:var(--accent);
+  margin-bottom:1rem;
+  font:14px 'Space Mono',monospace
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.skill-tag{
+  padding:5px 12px;border-radius:3px;
+  font:12px 'Space Mono',monospace;
+  background:rgba(0,240,255,.07);
+  border:1px solid rgba(0,240,255,.15)
+}
+
+/* Projects */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:2rem
+}
+.project-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:2rem;border-radius:10px;
+  transition:.25s
+}
+.project-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(0,240,255,.3)
+}
+.project-title{
+  font-size:1.3rem;font-weight:800;margin-bottom:.6rem
+}
+.project-desc{color:var(--muted);line-height:1.7}
+
+/* Contact */
+#contact{background:var(--bg2);text-align:center}
+.contact-sub{color:var(--muted);margin-bottom:2rem}
+.contact-links{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap
+}
+.contact-link{
+  padding:10px 20px;border:1px solid var(--border);
+  border-radius:4px;text-decoration:none;color:var(--muted);
+  font:12px 'Space Mono',monospace
+}
+.contact-link:hover{
+  border-color:var(--accent);
+  color:var(--accent)
+}
+
+/* Footer */
+footer{
+  padding:2rem 6%;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem
+}
+.footer-copy{
+  color:var(--muted);font:12px 'Space Mono',monospace
+}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:.5s}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:768px){
+  .about-grid{grid-template-columns:1fr}
+  section{padding:70px 4%}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">KK<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="home">
+  <div class="hero-content">
+    <div class="hero-tag">Computer Science Engineer · Web Developer</div>
+    <h1 class="hero-name"><span class="gradient-text">Kishore</span><br/>Kumar S</h1>
+    <p class="hero-sub">
+      Aspiring Full Stack Developer building responsive, user-friendly web applications with a passion for clean code and innovative solutions.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Contact</a>
+      <a href="resume.pdf" download class="btn btn-outline">Download Resume</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Turning ideas into digital reality</h2>
+      <div class="section-divider"></div>
+      <p>Computer Science Engineering student with strong interest in full stack development and AI-powered applications.</p>
+      <p>Experienced in Java Full Stack, Frontend Development, and Python with multiple internships and real-world projects.</p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-card"><div class="stat-num">8.0</div><div class="stat-label">CGPA</div></div>
+      <div class="stat-card"><div class="stat-num">3+</div><div class="stat-label">Internships</div></div>
+      <div class="stat-card"><div class="stat-num">5+</div><div class="stat-label">Certifications</div></div>
+      <div class="stat-card"><div class="stat-num">2027</div><div class="stat-label">Graduation</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label reveal">Contact</div>
+  <h2 class="section-title reveal">Get In Touch</h2>
+  <div class="section-divider reveal"></div>
+  <p class="contact-sub reveal">Open to internships and entry-level opportunities.</p>
+  <div class="hero-btns" style="justify-content:center;margin-bottom:2rem">
+    <a href="mailto:kishorekumarselvaraju@gmail.com" class="btn btn-primary reveal">Email Me</a>
+    <a href="resume.pdf" download class="btn btn-outline reveal">Download Resume</a>
+  </div>
+</section>
+
+<footer>
+  <div>Kishore Kumar S</div>
+  <div class="footer-copy">© 2025 · Portfolio</div>
+  <div><a href="resume.pdf" download style="color:var(--accent);text-decoration:none">Resume ↓</a></div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')})
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
